@@ -26,7 +26,7 @@ const DISALLOWED_QUERY_OPERATORS = new Set([
 
 // Recursively reject a parsed query filter that contains any disallowed
 // operator. Throws an Error (surfaced to the caller as HTTP 400).
-function assertSafeQueryFilter(value: unknown): void {
+export function assertSafeQueryFilter(value: unknown): void {
   if (Array.isArray(value)) {
     for (const v of value) assertSafeQueryFilter(v);
   } else if (value && typeof value === "object") {
