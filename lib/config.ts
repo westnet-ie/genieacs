@@ -30,6 +30,7 @@ const options = {
   CWMP_LOG_FILE: { type: "path", default: "" },
   CWMP_ACCESS_LOG_FILE: { type: "path", default: "" },
   CWMP_COMPACT_DEVICE_ID: { type: "bool", default: false },
+  CWMP_MAX_BODY_SIZE: { type: "int", default: 4194304 },
 
   NBI_WORKER_PROCESSES: { type: "int", default: 0 },
   NBI_PORT: { type: "int", default: 7557 },
