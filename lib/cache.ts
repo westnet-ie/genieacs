@@ -31,5 +31,5 @@ export async function set(
 
 export async function pop(key: string): Promise<string> {
   const res = await collections.cache.findOneAndDelete({ _id: key });
-  return res.value?.value;
+  return res?.value;
 }
