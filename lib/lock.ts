@@ -20,7 +20,7 @@ export async function acquireLock(
       },
       { upsert: true, returnDocument: "after" },
     );
-    if (Math.abs(r.value.timestamp.getTime() - now) > CLOCK_SKEW_TOLERANCE)
+    if (Math.abs(r.timestamp.getTime() - now) > CLOCK_SKEW_TOLERANCE)
       throw new Error("Database clock skew too great");
   } catch (err) {
     if (err.code !== 11000) throw err;
